@@ -352,9 +352,15 @@ def api_health():
 
 def get_database_history():
     try:
-        return get_all_predictions()
-    except Exception as exc:
-        st.error(f"Could not read SQLite database: {exc}")
+        response = requests.get(
+            f"{API_URL}/predictions",
+            timeout=15
+        )
+        response.raise_for_status()
+        return response.json()
+
+    except requests.RequestException as exc:
+        st.error(f"Could not read prediction history: {exc}")
         return []
 
 
