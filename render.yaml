@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: loan-approval-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: sh ./scripts/start-api.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ALLOW_SYNTHETIC_DEMO
+        sync: false
+
+  - type: web
+    name: loan-approval-ui
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: sh ./scripts/start-ui.sh
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: API_HOST
+        fromService:
+          type: web
+          name: loan-approval-api
+          property: host
+      - key: API_PORT
+        fromService:
+          type: web
+          name: loan-approval-api
+          property: port

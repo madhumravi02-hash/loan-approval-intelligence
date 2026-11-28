@@ -1,0 +1,25 @@
+
+services:
+  api:
+    build: .
+    command: sh ./scripts/start-api.sh
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./models:/app/models:ro"
+    environment:
+      PORT: "8000"
+      ALLOW_SYNTHETIC_DEMO: ${ALLOW_SYNTHETIC_DEMO:-false}
+
+  ui:
+    build: .
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      ENABLE_OPENAI_EXPLANATIONS: ${ENABLE_OPENAI_EXPLANATIONS:-false}
+    depends_on:
+      - api

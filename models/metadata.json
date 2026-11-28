@@ -1,0 +1,163 @@
+{
+  "model_version": "1.0.0",
+  "training_utc": "2026-11-26T17:22:45.728178+00:00",
+  "packages": {
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1"
+  },
+  "selected_model": "random_forest_tuned",
+  "features": [
+    "Married",
+    "Dependents",
+    "Education",
+    "Self_Employed",
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History",
+    "Property_Area",
+    "TotalIncome"
+  ],
+  "positive_class": "Y / approved",
+  "evaluation": {
+    "accuracy": 0.65625,
+    "precision": 0.6967213114754098,
+    "recall": 0.8252427184466019,
+    "f1": 0.7555555555555555,
+    "roc_auc": 0.6481008346107988,
+    "confusion_matrix": {
+      "labels": [
+        "N",
+        "Y"
+      ],
+      "rows_actual_columns_predicted": [
+        [
+          20,
+          37
+        ],
+        [
+          18,
+          85
+        ]
+      ]
+    },
+    "threshold": 0.5,
+    "gender_subgroup_audit": [
+      {
+        "audit_attribute": "Gender",
+        "group": "Female",
+        "n": 30,
+        "observed_approval_rate": 0.6,
+        "predicted_approval_rate": 0.8666666666666667,
+        "precision": 0.6538461538461539,
+        "recall": 0.9444444444444444,
+        "f1": 0.7727272727272727
+      },
+      {
+        "audit_attribute": "Gender",
+        "group": "Male",
+        "n": 128,
+        "observed_approval_rate": 0.6640625,
+        "predicted_approval_rate": 0.734375,
+        "precision": 0.723404255319149,
+        "recall": 0.8,
+        "f1": 0.7597765363128491
+      },
+      {
+        "audit_attribute": "Gender",
+        "group": "Unknown",
+        "n": 2,
+        "observed_approval_rate": 0.0,
+        "predicted_approval_rate": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "audit_note": "Gender is excluded from predictors; subgroup metrics are a limited screening check, do not prove fairness, and may be unstable for small groups."
+  },
+  "cv_results": [
+    {
+      "model": "logistic_regression",
+      "stage": "baseline",
+      "cv_f1_mean": 0.7282496406945821,
+      "cv_f1_std": 0.04715937728747955
+    },
+    {
+      "model": "decision_tree",
+      "stage": "baseline",
+      "cv_f1_mean": 0.6766525628577205,
+      "cv_f1_std": 0.04141252685564042
+    },
+    {
+      "model": "random_forest",
+      "stage": "baseline",
+      "cv_f1_mean": 0.7433550261093289,
+      "cv_f1_std": 0.02569746922676241
+    },
+    {
+      "model": "gradient_boosting",
+      "stage": "baseline",
+      "cv_f1_mean": 0.7458714644881728,
+      "cv_f1_std": 0.027044917477525875
+    },
+    {
+      "model": "logistic_regression_tuned",
+      "stage": "tuned",
+      "cv_f1_mean": 0.7391450185498135,
+      "cv_f1_std": 0.039514194259209184,
+      "best_params": {
+        "model__C": 0.1
+      }
+    },
+    {
+      "model": "random_forest_tuned",
+      "stage": "tuned",
+      "cv_f1_mean": 0.746851108887464,
+      "cv_f1_std": 0.024018669663510645,
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 200
+      }
+    }
+  ],
+  "top_global_features": [
+    {
+      "feature": "num__ApplicantIncome",
+      "importance": 0.19352265488613332
+    },
+    {
+      "feature": "num__TotalIncome",
+      "importance": 0.17197320042195224
+    },
+    {
+      "feature": "num__CoapplicantIncome",
+      "importance": 0.1349229543789361
+    },
+    {
+      "feature": "num__LoanAmount",
+      "importance": 0.09558330698672589
+    },
+    {
+      "feature": "num__Credit_History",
+      "importance": 0.0850487741325618
+    },
+    {
+      "feature": "num__Loan_Amount_Term",
+      "importance": 0.053314222629308856
+    },
+    {
+      "feature": "cat__Dependents_0",
+      "importance": 0.02613848620668181
+    },
+    {
+      "feature": "cat__Property_Area_Urban",
+      "importance": 0.024712378243568103
+    }
+  ],
+  "selection_note": "Chosen by training-set cross-validation F1. The fixed 0.5 threshold is educational; no business costs were provided.",
+  "data_note": "Inspect dataset provenance and limitations. The included demo data is synthetic."
+}
