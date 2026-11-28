@@ -1,10 +1,9 @@
-import os
-import json
-from datetime import datetime
+import sys
+from pathlib import Path
 
-import pandas as pd
-import requests
-import streamlit as st
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.database import get_all_predictions
 
@@ -19,7 +18,10 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8001")
+API_URL = os.getenv(
+    "API_URL",
+    "https://loan-approval-intelligence.onrender.com"
+)
 TIMEOUT = 30
 
 
