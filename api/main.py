@@ -4,7 +4,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel,Field
-from src.database import initialize_database, save_prediction
+from src.database import initialize_database, save_prediction, get_all_predictions
 ROOT=Path(__file__).resolve().parents[1]; MODEL=ROOT/"models/best_model.joblib"
 META=ROOT/"models/metadata.json"
 app=FastAPI(title="Loan Approval Intelligence API",version="1.0.0",description="Educational demonstration only; not a lending decision service.")
@@ -18,6 +18,9 @@ class Application(BaseModel):
 @app.get("/health")
 def health(): return {"status":"ok","model_loaded":MODEL.exists(),"educational_demo":True}
 
+@app.get("/predictions")
+def prediction_history():
+    return get_all_predictions()
 @app.post("/predict")
 def predict(item: Application):
     if not MODEL.exists():
